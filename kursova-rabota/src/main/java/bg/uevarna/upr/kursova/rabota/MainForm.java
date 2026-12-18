@@ -3,13 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package bg.uevarna.upr.kursova.rabota;
-
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 /**
  *
  * @author GRIGS
  */
 public class MainForm extends javax.swing.JFrame {
-    
+    private List<Book> books = new ArrayList<>();
+    private BookRepository repo = new BookRepository();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainForm.class.getName());
 
     /**
@@ -17,8 +22,35 @@ public class MainForm extends javax.swing.JFrame {
      */
     public MainForm() {
         initComponents();
+        loadBooksTable();
     }
+    private void loadBooksTable() {
+        DefaultTableModel model = new DefaultTableModel(
+            new Object[]{"Заглавие", "Автор", "Жанр", "Цена", "Бр.", "Година"}, 0
+        ) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+        };
 
+        try {
+            books = repo.findAll();
+            for (Book b : books) {
+                model.addRow(new Object[]{
+                    b.getTitle(),
+                    b.getAuthor(),
+                    b.getGenre(),
+                    b.getPrice(),
+                    b.getQuantity(),
+                    b.getYear()
+                });
+            }
+            tblBooks.setModel(model);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Грешка при зареждане: " + ex.getMessage());
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -30,7 +62,7 @@ public class MainForm extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblBooks = new javax.swing.JTable();
         lblFilter = new javax.swing.JLabel();
         cmbFilter = new javax.swing.JComboBox<>();
         btnSearch = new javax.swing.JButton();
@@ -48,7 +80,7 @@ public class MainForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblBooks.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -59,7 +91,7 @@ public class MainForm extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblBooks);
 
         lblFilter.setText("Филтър");
 
@@ -231,13 +263,13 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbFilter;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblAuthor;
     private javax.swing.JLabel lblFilter;
     private javax.swing.JLabel lblPrice;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblStock;
     private javax.swing.JLabel lblTitle;
+    private javax.swing.JTable tblBooks;
     private javax.swing.JTextField txtAuthor;
     private javax.swing.JTextField txtPrice;
     private javax.swing.JTextField txtTitle;
