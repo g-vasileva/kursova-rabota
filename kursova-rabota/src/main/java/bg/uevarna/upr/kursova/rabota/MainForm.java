@@ -16,6 +16,7 @@ import java.util.List;
  */
 public class MainForm extends javax.swing.JFrame {
 
+    private Integer editRow = null;
     private List<Book> books = new ArrayList<>();
     private BookRepository repo = new BookRepository();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainForm.class.getName());
@@ -38,7 +39,6 @@ public class MainForm extends javax.swing.JFrame {
                 return false;
             }
         };
-
         try {
             books = repo.findAll();
             for (Book b : books) {
@@ -56,7 +56,16 @@ public class MainForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Грешка при зареждане: " + ex.getMessage());
         }
     }
-
+    
+    private void clearFields() {
+        txtTitle.setText("");
+        txtAuthor.setText("");
+        txtGenre.setText("");
+        txtPrice.setText("");
+        txtQuantity.setText("");
+        txtYear.setText("");
+        tblBooks.clearSelection();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -75,14 +84,18 @@ public class MainForm extends javax.swing.JFrame {
         lblTitle = new javax.swing.JLabel();
         lblAuthor = new javax.swing.JLabel();
         lblPrice = new javax.swing.JLabel();
-        lblStock = new javax.swing.JLabel();
+        lblQuantity = new javax.swing.JLabel();
         txtTitle = new javax.swing.JTextField();
         txtAuthor = new javax.swing.JTextField();
         txtPrice = new javax.swing.JTextField();
-        txtQyantity = new javax.swing.JTextField();
+        txtQuantity = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
         btnRedact = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        lblGenre = new javax.swing.JLabel();
+        lblYear = new javax.swing.JLabel();
+        txtGenre = new javax.swing.JTextField();
+        txtYear = new javax.swing.JTextField();
         lblStatus = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -101,7 +114,7 @@ public class MainForm extends javax.swing.JFrame {
 
         lblPrice.setText("Цена:");
 
-        lblStock.setText("Наличност: ");
+        lblQuantity.setText("Наличност: ");
 
         btnAdd.setText("Добави");
         btnAdd.addActionListener(this::btnAddActionPerformed);
@@ -111,6 +124,10 @@ public class MainForm extends javax.swing.JFrame {
 
         btnDelete.setText("Изтрий");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
+        lblGenre.setText("Жанр");
+
+        lblYear.setText("Година");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -129,32 +146,35 @@ public class MainForm extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 521, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblTitle)
-                                    .addComponent(lblAuthor)
-                                    .addComponent(lblPrice)
-                                    .addComponent(lblStock))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                    .addComponent(txtQyantity, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(lblTitle)
+                                                    .addComponent(lblAuthor)
+                                                    .addComponent(lblQuantity)
+                                                    .addComponent(lblGenre)
+                                                    .addComponent(lblYear))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                                .addComponent(lblPrice)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtGenre, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtYear, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(txtTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtAuthor, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(52, 52, 52)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(btnAdd, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(btnRedact, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
                                     .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(51, 51, 51))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                        .addComponent(txtTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(243, 243, 243))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                        .addComponent(txtAuthor, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(243, 243, 243)))))))
+                                .addGap(51, 51, 51)))))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -180,13 +200,21 @@ public class MainForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblPrice)
-                    .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnDelete))
+                    .addComponent(btnDelete)
+                    .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblStock)
-                    .addComponent(txtQyantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                    .addComponent(lblQuantity)
+                    .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblGenre)
+                    .addComponent(txtGenre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblYear)
+                    .addComponent(txtYear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(47, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -195,19 +223,19 @@ public class MainForm extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 9, Short.MAX_VALUE))
+                .addGap(0, 52, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
+                .addContainerGap()
                 .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
                 .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         pack();
@@ -218,15 +246,62 @@ public class MainForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-        // TODO add your handling code here:
+        String title = txtTitle.getText().trim();
+        String author = txtAuthor.getText().trim();
+        String genre = txtGenre.getText().trim();
+        String price = txtPrice.getText().trim().replace(',', '.');
+        String qty = txtQuantity.getText().trim();
+        String year = txtYear.getText().trim();
+        if (title.isEmpty() || author.isEmpty()) {
+            lblStatus.setText("Въведи заглавие и автор.");
+            return;
+        }
+        DefaultTableModel model = (DefaultTableModel) tblBooks.getModel();
+        Object[] rowData = {title, author, genre, price, qty, year};
+
+        if (editRow == null) {
+            model.addRow(rowData);
+            lblStatus.setText("Добавено.");
+        } else {
+            for (int col = 0; col < rowData.length; col++) {
+                model.setValueAt(rowData[col], editRow, col);
+            }
+            editRow = null;
+            btnAdd.setText("Добави");
+            lblStatus.setText("Редактирано.");
+        }
+        clearFields();
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-        // TODO add your handling code here:
+        int row = tblBooks.getSelectedRow();
+        if (row < 0) {
+            lblStatus.setText("Изберете ред за изтриване.");
+            return;
+        }
+        ((DefaultTableModel) tblBooks.getModel()).removeRow(row);
+        editRow = null;
+        btnAdd.setText("Добави");
+        clearFields();
+        lblStatus.setText("Изтрито.");
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnRedactActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRedactActionPerformed
-        // TODO add your handling code here:
+        int row = tblBooks.getSelectedRow();
+        if (row < 0) {
+            lblStatus.setText("Изберете ред за редактиране.");
+            return;
+        }
+        DefaultTableModel model = (DefaultTableModel) tblBooks.getModel();
+        txtTitle.setText(String.valueOf(model.getValueAt(row, 0)));
+        txtAuthor.setText(String.valueOf(model.getValueAt(row, 1)));
+        txtGenre.setText(String.valueOf(model.getValueAt(row, 2)));
+        txtPrice.setText(String.valueOf(model.getValueAt(row, 3)));
+        txtQuantity.setText(String.valueOf(model.getValueAt(row, 4)));
+        txtYear.setText(String.valueOf(model.getValueAt(row, 5)));
+        editRow = row;
+        btnAdd.setText("Запази");
+        lblStatus.setText("Редактиране на ред " + (row + 1) + ".");
     }//GEN-LAST:event_btnRedactActionPerformed
 
     /**
@@ -264,14 +339,18 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAuthor;
     private javax.swing.JLabel lblFilter;
+    private javax.swing.JLabel lblGenre;
     private javax.swing.JLabel lblPrice;
+    private javax.swing.JLabel lblQuantity;
     private javax.swing.JLabel lblStatus;
-    private javax.swing.JLabel lblStock;
     private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblYear;
     private javax.swing.JTable tblBooks;
     private javax.swing.JTextField txtAuthor;
+    private javax.swing.JTextField txtGenre;
     private javax.swing.JTextField txtPrice;
-    private javax.swing.JTextField txtQyantity;
+    private javax.swing.JTextField txtQuantity;
     private javax.swing.JTextField txtTitle;
+    private javax.swing.JTextField txtYear;
     // End of variables declaration//GEN-END:variables
 }
