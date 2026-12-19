@@ -81,7 +81,7 @@ public class MainForm extends javax.swing.JFrame {
                 b.getYear()
             });
             try {
-                lblStatus.setText("Показани: " + model.getRowCount() + " (в базата: " + repo.count() + ")");
+                lblStatus.setText("Показани: " + model.getRowCount() + " от " + repo.count());
             } catch (SQLException ex) {
                 lblStatus.setText("Показани: " + model.getRowCount());
             }
@@ -100,7 +100,7 @@ public class MainForm extends javax.swing.JFrame {
     private Book selectedBook() {
         int row = tblBooks.getSelectedRow();
         if (row < 0 || row >= shown.size()) {
-            lblStatus.setText("Маркирайте книга.");
+            JOptionPane.showMessageDialog(this, "Маркирайте книга", "Грешка", JOptionPane.ERROR_MESSAGE);
             return null;
         }
         return shown.get(row);
@@ -114,6 +114,7 @@ public class MainForm extends javax.swing.JFrame {
         txtQuantity.setText("");
         txtYear.setText("");
         tblBooks.clearSelection();
+        btnAdd.setText("Добави");
     }
 
     @SuppressWarnings("unchecked")
