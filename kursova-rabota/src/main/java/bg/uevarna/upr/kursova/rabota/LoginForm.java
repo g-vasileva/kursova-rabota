@@ -32,7 +32,6 @@ public class LoginForm extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
         pnlTop = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
@@ -51,9 +50,7 @@ public class LoginForm extends javax.swing.JFrame {
 
         pnlTop.setLayout(new java.awt.GridBagLayout());
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logotest.png"))); // NOI18N
-        lblLogo.setMaximumSize(new java.awt.Dimension(350, 355));
-        lblLogo.setMinimumSize(new java.awt.Dimension(350, 355));
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logo.png"))); // NOI18N
         pnlTop.add(lblLogo, new java.awt.GridBagConstraints());
 
         pnlLabels.setLayout(new java.awt.GridLayout(2, 1, 6, 4));
