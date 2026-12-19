@@ -4,9 +4,9 @@
  */
 package bg.uevarna.upr.kursova.rabota;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -56,7 +56,7 @@ public class MainForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Грешка при зареждане: " + ex.getMessage());
         }
     }
-    
+
     private void clearFields() {
         txtTitle.setText("");
         txtAuthor.setText("");
@@ -66,6 +66,7 @@ public class MainForm extends javax.swing.JFrame {
         txtYear.setText("");
         tblBooks.clearSelection();
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -74,204 +75,231 @@ public class MainForm extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tblBooks = new javax.swing.JTable();
+        pnlTop = new javax.swing.JPanel();
         lblFilter = new javax.swing.JLabel();
         cmbFilter = new javax.swing.JComboBox<>();
         btnSearch = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblBooks = new javax.swing.JTable();
+        pnlBottom = new javax.swing.JPanel();
+        pnlForm = new javax.swing.JPanel();
+        pnlLabels = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         lblAuthor = new javax.swing.JLabel();
+        lblGenre = new javax.swing.JLabel();
+        lblYear = new javax.swing.JLabel();
         lblPrice = new javax.swing.JLabel();
         lblQuantity = new javax.swing.JLabel();
+        pnlFields = new javax.swing.JPanel();
         txtTitle = new javax.swing.JTextField();
         txtAuthor = new javax.swing.JTextField();
+        txtGenre = new javax.swing.JTextField();
+        txtYear = new javax.swing.JTextField();
         txtPrice = new javax.swing.JTextField();
         txtQuantity = new javax.swing.JTextField();
+        pnlActions = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnRedact = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
-        lblGenre = new javax.swing.JLabel();
-        lblYear = new javax.swing.JLabel();
-        txtGenre = new javax.swing.JTextField();
-        txtYear = new javax.swing.JTextField();
+        pnlStatus = new javax.swing.JPanel();
         lblStatus = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Книжарница");
+        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        setIconImages(null);
+        setMinimumSize(new java.awt.Dimension(400, 260));
+        setPreferredSize(new java.awt.Dimension(550, 550));
+        setResizable(false);
 
-        jScrollPane1.setViewportView(tblBooks);
+        pnlTop.setBackground(new java.awt.Color(241, 245, 249));
+        pnlTop.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 20, 12, 20));
 
+        lblFilter.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblFilter.setText("Филтър");
+        pnlTop.add(lblFilter);
 
+        cmbFilter.setPreferredSize(new java.awt.Dimension(250, 22));
+        pnlTop.add(cmbFilter);
+
+        btnSearch.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnSearch.setText("Търси");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
+        pnlTop.add(btnSearch);
 
+        getContentPane().add(pnlTop, java.awt.BorderLayout.NORTH);
+
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 245, 249), 20));
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(700, 280));
+        jScrollPane1.setViewportView(tblBooks);
+
+        getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.setBackground(new java.awt.Color(241, 245, 249));
+        pnlBottom.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 20, 12, 20));
+        pnlBottom.setLayout(new java.awt.BorderLayout());
+
+        pnlForm.setBackground(new java.awt.Color(241, 245, 249));
+        pnlForm.setLayout(new java.awt.BorderLayout());
+
+        pnlLabels.setBackground(new java.awt.Color(241, 245, 249));
+        pnlLabels.setLayout(new java.awt.GridLayout(6, 6, 1, 6));
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitle.setText("Заглавие:");
+        pnlLabels.add(lblTitle);
 
+        lblAuthor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblAuthor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblAuthor.setText("Автор:");
+        pnlLabels.add(lblAuthor);
 
-        lblPrice.setText("Цена:");
-
-        lblQuantity.setText("Наличност: ");
-
-        btnAdd.setText("Добави");
-        btnAdd.addActionListener(this::btnAddActionPerformed);
-
-        btnRedact.setText("Редактирай");
-        btnRedact.addActionListener(this::btnRedactActionPerformed);
-
-        btnDelete.setText("Изтрий");
-        btnDelete.addActionListener(this::btnDeleteActionPerformed);
-
+        lblGenre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblGenre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblGenre.setText("Жанр");
+        pnlLabels.add(lblGenre);
 
+        lblYear.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblYear.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblYear.setText("Година");
+        pnlLabels.add(lblYear);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(lblFilter)
-                        .addGap(18, 18, 18)
-                        .addComponent(cmbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(34, 34, 34)
-                        .addComponent(btnSearch, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 521, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGap(6, 6, 6)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addComponent(lblTitle)
-                                                    .addComponent(lblAuthor)
-                                                    .addComponent(lblQuantity)
-                                                    .addComponent(lblGenre)
-                                                    .addComponent(lblYear))
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addComponent(lblPrice)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtGenre, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtYear, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addComponent(txtTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtAuthor, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(52, 52, 52)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(btnAdd, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(btnRedact, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
-                                    .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(51, 51, 51)))))
-                .addContainerGap())
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblFilter)
-                    .addComponent(cmbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSearch))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTitle)
-                    .addComponent(txtTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAdd))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblAuthor)
-                    .addComponent(txtAuthor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRedact))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblPrice)
-                    .addComponent(btnDelete)
-                    .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblQuantity)
-                    .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblGenre)
-                    .addComponent(txtGenre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblYear)
-                    .addComponent(txtYear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(47, Short.MAX_VALUE))
-        );
+        lblPrice.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPrice.setText("Цена:");
+        pnlLabels.add(lblPrice);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 52, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
-                .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
+        lblQuantity.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblQuantity.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQuantity.setText("Наличност: ");
+        pnlLabels.add(lblQuantity);
+
+        pnlForm.add(pnlLabels, java.awt.BorderLayout.LINE_START);
+
+        pnlFields.setBackground(new java.awt.Color(241, 245, 249));
+        pnlFields.setLayout(new java.awt.GridBagLayout());
+
+        txtTitle.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtTitle.setPreferredSize(new java.awt.Dimension(250, 30));
+        txtTitle.addActionListener(this::txtTitleActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        pnlFields.add(txtTitle, gridBagConstraints);
+        txtTitle.getAccessibleContext().setAccessibleName("");
+
+        txtAuthor.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtAuthor.setPreferredSize(new java.awt.Dimension(250, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        pnlFields.add(txtAuthor, gridBagConstraints);
+        txtAuthor.getAccessibleContext().setAccessibleName("");
+
+        txtGenre.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtGenre.setPreferredSize(new java.awt.Dimension(250, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        pnlFields.add(txtGenre, gridBagConstraints);
+        txtGenre.getAccessibleContext().setAccessibleName("");
+
+        txtYear.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtYear.setPreferredSize(new java.awt.Dimension(250, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        pnlFields.add(txtYear, gridBagConstraints);
+        txtYear.getAccessibleContext().setAccessibleName("");
+
+        txtPrice.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtPrice.setPreferredSize(new java.awt.Dimension(250, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        pnlFields.add(txtPrice, gridBagConstraints);
+        txtPrice.getAccessibleContext().setAccessibleName("");
+
+        txtQuantity.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtQuantity.setPreferredSize(new java.awt.Dimension(250, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        pnlFields.add(txtQuantity, gridBagConstraints);
+        txtQuantity.getAccessibleContext().setAccessibleName("");
+
+        pnlForm.add(pnlFields, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.add(pnlForm, java.awt.BorderLayout.CENTER);
+
+        pnlActions.setBackground(new java.awt.Color(241, 245, 249));
+        pnlActions.setLayout(new java.awt.GridLayout(3, 1, 0, 6));
+
+        btnAdd.setBackground(new java.awt.Color(37, 99, 235));
+        btnAdd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/addIcon.png"))); // NOI18N
+        btnAdd.setText("Добави");
+        btnAdd.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnAdd.setBorderPainted(false);
+        btnAdd.setDoubleBuffered(true);
+        btnAdd.setFocusPainted(false);
+        btnAdd.setMinimumSize(new java.awt.Dimension(132, 20));
+        btnAdd.setOpaque(true);
+        btnAdd.setPreferredSize(new java.awt.Dimension(150, 20));
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+        pnlActions.add(btnAdd);
+
+        btnRedact.setBackground(new java.awt.Color(100, 116, 139));
+        btnRedact.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnRedact.setForeground(new java.awt.Color(255, 255, 255));
+        btnRedact.setIcon(new javax.swing.ImageIcon(getClass().getResource("/editIcon.png"))); // NOI18N
+        btnRedact.setText("Редактирай");
+        btnRedact.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnRedact.setBorderPainted(false);
+        btnRedact.setDoubleBuffered(true);
+        btnRedact.setFocusPainted(false);
+        btnRedact.setMinimumSize(new java.awt.Dimension(132, 20));
+        btnRedact.setOpaque(true);
+        btnRedact.setPreferredSize(new java.awt.Dimension(150, 20));
+        btnRedact.addActionListener(this::btnRedactActionPerformed);
+        pnlActions.add(btnRedact);
+
+        btnDelete.setBackground(new java.awt.Color(220, 85, 85));
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(255, 255, 255));
+        btnDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/binIcon.png"))); // NOI18N
+        btnDelete.setText("Изтрий");
+        btnDelete.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnDelete.setBorderPainted(false);
+        btnDelete.setDoubleBuffered(true);
+        btnDelete.setFocusPainted(false);
+        btnDelete.setMinimumSize(new java.awt.Dimension(132, 20));
+        btnDelete.setOpaque(true);
+        btnDelete.setPreferredSize(new java.awt.Dimension(150, 20));
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+        pnlActions.add(btnDelete);
+
+        pnlBottom.add(pnlActions, java.awt.BorderLayout.EAST);
+
+        pnlStatus.setBackground(new java.awt.Color(241, 245, 249));
+        pnlStatus.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 20, 14, 20));
+        pnlStatus.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 4));
+
+        lblStatus.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblStatus.setText("Няма съобщения.");
+        pnlStatus.add(lblStatus);
+
+        pnlBottom.add(pnlStatus, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(pnlBottom, java.awt.BorderLayout.SOUTH);
+
+        getAccessibleContext().setAccessibleDescription("");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnSearchActionPerformed
-
-    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-        String title = txtTitle.getText().trim();
-        String author = txtAuthor.getText().trim();
-        String genre = txtGenre.getText().trim();
-        String price = txtPrice.getText().trim().replace(',', '.');
-        String qty = txtQuantity.getText().trim();
-        String year = txtYear.getText().trim();
-        if (title.isEmpty() || author.isEmpty()) {
-            lblStatus.setText("Въведи заглавие и автор.");
-            return;
-        }
-        DefaultTableModel model = (DefaultTableModel) tblBooks.getModel();
-        Object[] rowData = {title, author, genre, price, qty, year};
-
-        if (editRow == null) {
-            model.addRow(rowData);
-            lblStatus.setText("Добавено.");
-        } else {
-            for (int col = 0; col < rowData.length; col++) {
-                model.setValueAt(rowData[col], editRow, col);
-            }
-            editRow = null;
-            btnAdd.setText("Добави");
-            lblStatus.setText("Редактирано.");
-        }
-        clearFields();
-    }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         int row = tblBooks.getSelectedRow();
@@ -304,28 +332,48 @@ public class MainForm extends javax.swing.JFrame {
         lblStatus.setText("Редактиране на ред " + (row + 1) + ".");
     }//GEN-LAST:event_btnRedactActionPerformed
 
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        String title = txtTitle.getText().trim();
+        String author = txtAuthor.getText().trim();
+        String genre = txtGenre.getText().trim();
+        String price = txtPrice.getText().trim().replace(',', '.');
+        String qty = txtQuantity.getText().trim();
+        String year = txtYear.getText().trim();
+        if (title.isEmpty() || author.isEmpty()) {
+            lblStatus.setText("Въведи заглавие и автор.");
+            return;
+        }
+        DefaultTableModel model = (DefaultTableModel) tblBooks.getModel();
+        Object[] rowData = {title, author, genre, price, qty, year};
+
+        if (editRow == null) {
+            model.addRow(rowData);
+            lblStatus.setText("Добавено.");
+        } else {
+            for (int col = 0; col < rowData.length; col++) {
+                model.setValueAt(rowData[col], editRow, col);
+            }
+            editRow = null;
+            btnAdd.setText("Добави");
+            lblStatus.setText("Редактирано.");
+        }
+        clearFields();
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void txtTitleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTitleActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTitleActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
+        FlatLightLaf.setup();
         java.awt.EventQueue.invokeLater(() -> new MainForm().setVisible(true));
     }
 
@@ -335,7 +383,6 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JButton btnRedact;
     private javax.swing.JButton btnSearch;
     private javax.swing.JComboBox<String> cmbFilter;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAuthor;
     private javax.swing.JLabel lblFilter;
@@ -345,6 +392,13 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblYear;
+    private javax.swing.JPanel pnlActions;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlFields;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlLabels;
+    private javax.swing.JPanel pnlStatus;
+    private javax.swing.JPanel pnlTop;
     private javax.swing.JTable tblBooks;
     private javax.swing.JTextField txtAuthor;
     private javax.swing.JTextField txtGenre;
