@@ -38,9 +38,7 @@ public class MainForm extends javax.swing.JFrame {
         this.repo = new BookRepository(db);
         initComponents();
         setLocationRelativeTo(null);
-        
-        setSize(1050, 680);
-        setMinimumSize(new java.awt.Dimension(950, 600));
+        setSize(650, 700);
         
         tblBooks.setModel(model);
         tblBooks.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -111,7 +109,7 @@ public class MainForm extends javax.swing.JFrame {
 
     private void clearFields() {
         txtTitle.setText("");
-        txtAuthor.setText("");
+        txtAuthor1.setText("");
         txtGenre.setText("");
         txtPrice.setText("");
         txtQuantity.setText("");
@@ -142,7 +140,7 @@ public class MainForm extends javax.swing.JFrame {
         lblQuantity = new javax.swing.JLabel();
         pnlFields = new javax.swing.JPanel();
         txtTitle = new javax.swing.JTextField();
-        txtAuthor = new javax.swing.JTextField();
+        txtAuthor1 = new javax.swing.JTextField();
         txtGenre = new javax.swing.JTextField();
         txtYear = new javax.swing.JTextField();
         txtPrice = new javax.swing.JTextField();
@@ -150,8 +148,8 @@ public class MainForm extends javax.swing.JFrame {
         pnlActions = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnRedact = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         pnlStatus = new javax.swing.JPanel();
         lblStatus = new javax.swing.JLabel();
 
@@ -240,12 +238,12 @@ public class MainForm extends javax.swing.JFrame {
         pnlFields.add(txtTitle, gridBagConstraints);
         txtTitle.getAccessibleContext().setAccessibleName("");
 
-        txtAuthor.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        txtAuthor.setPreferredSize(new java.awt.Dimension(250, 30));
+        txtAuthor1.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtAuthor1.setPreferredSize(new java.awt.Dimension(250, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
-        pnlFields.add(txtAuthor, gridBagConstraints);
-        txtAuthor.getAccessibleContext().setAccessibleName("");
+        pnlFields.add(txtAuthor1, gridBagConstraints);
+        txtAuthor1.getAccessibleContext().setAccessibleName("");
 
         txtGenre.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtGenre.setPreferredSize(new java.awt.Dimension(250, 30));
@@ -284,7 +282,7 @@ public class MainForm extends javax.swing.JFrame {
         pnlBottom.add(pnlForm, java.awt.BorderLayout.CENTER);
 
         pnlActions.setBackground(new java.awt.Color(241, 245, 249));
-        pnlActions.setLayout(new java.awt.GridLayout(3, 1, 0, 6));
+        pnlActions.setLayout(new java.awt.GridLayout(4, 1, 0, 6));
 
         btnAdd.setBackground(new java.awt.Color(37, 99, 235));
         btnAdd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -316,12 +314,6 @@ public class MainForm extends javax.swing.JFrame {
         btnRedact.addActionListener(this::btnRedactActionPerformed);
         pnlActions.add(btnRedact);
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/clearicon.png"))); // NOI18N
-        jButton1.setText("Изчисти");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        pnlActions.add(jButton1);
-
         btnDelete.setBackground(new java.awt.Color(220, 85, 85));
         btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
@@ -336,6 +328,12 @@ public class MainForm extends javax.swing.JFrame {
         btnDelete.setPreferredSize(new java.awt.Dimension(150, 20));
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
         pnlActions.add(btnDelete);
+
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/clearicon.png"))); // NOI18N
+        jButton1.setText("Изчисти");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        pnlActions.add(jButton1);
 
         pnlBottom.add(pnlActions, java.awt.BorderLayout.EAST);
 
@@ -383,7 +381,7 @@ public class MainForm extends javax.swing.JFrame {
             return;
         }
         txtTitle.setText(book.getTitle());
-        txtAuthor.setText(book.getAuthor());
+        txtAuthor1.setText(book.getAuthor());
         txtGenre.setText(book.getGenre());
         txtPrice.setText(String.valueOf(book.getPrice()));
         txtQuantity.setText(String.valueOf(book.getQuantity()));
@@ -396,7 +394,7 @@ public class MainForm extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         String title = txtTitle.getText().trim();
-        String author = txtAuthor.getText().trim();
+        String author = txtAuthor1.getText().trim();
         String genre = txtGenre.getText().trim();
         String priceText = txtPrice.getText().trim().replace(',', '.');
         String qtyText = txtQuantity.getText().trim();
@@ -456,7 +454,6 @@ public class MainForm extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-
         FlatLightLaf.setup();
         Path file = Path.of("database.db");
         if (!Files.exists(file)) {
@@ -502,7 +499,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JPanel pnlStatus;
     private javax.swing.JPanel pnlTop;
     private javax.swing.JTable tblBooks;
-    private javax.swing.JTextField txtAuthor;
+    private javax.swing.JTextField txtAuthor1;
     private javax.swing.JTextField txtGenre;
     private javax.swing.JTextField txtPrice;
     private javax.swing.JTextField txtQuantity;
