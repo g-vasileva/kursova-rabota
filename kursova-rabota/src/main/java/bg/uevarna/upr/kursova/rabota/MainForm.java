@@ -38,7 +38,10 @@ public class MainForm extends javax.swing.JFrame {
         this.repo = new BookRepository(db);
         initComponents();
         setLocationRelativeTo(null);
-
+        
+        setSize(1050, 680);
+        setMinimumSize(new java.awt.Dimension(950, 600));
+        
         tblBooks.setModel(model);
         tblBooks.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
@@ -131,8 +134,8 @@ public class MainForm extends javax.swing.JFrame {
         pnlBottom = new javax.swing.JPanel();
         pnlForm = new javax.swing.JPanel();
         pnlLabels = new javax.swing.JPanel();
-        lblTitle = new javax.swing.JLabel();
         lblAuthor = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
         lblGenre = new javax.swing.JLabel();
         lblYear = new javax.swing.JLabel();
         lblPrice = new javax.swing.JLabel();
@@ -147,6 +150,7 @@ public class MainForm extends javax.swing.JFrame {
         pnlActions = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnRedact = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         pnlStatus = new javax.swing.JPanel();
         lblStatus = new javax.swing.JLabel();
@@ -192,15 +196,15 @@ public class MainForm extends javax.swing.JFrame {
         pnlLabels.setBackground(new java.awt.Color(241, 245, 249));
         pnlLabels.setLayout(new java.awt.GridLayout(6, 6, 1, 6));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("Заглавие:");
-        pnlLabels.add(lblTitle);
-
         lblAuthor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblAuthor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblAuthor.setText("Автор:");
         pnlLabels.add(lblAuthor);
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setText("Заглавие:");
+        pnlLabels.add(lblTitle);
 
         lblGenre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblGenre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -311,6 +315,12 @@ public class MainForm extends javax.swing.JFrame {
         btnRedact.setPreferredSize(new java.awt.Dimension(150, 20));
         btnRedact.addActionListener(this::btnRedactActionPerformed);
         pnlActions.add(btnRedact);
+
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/clearicon.png"))); // NOI18N
+        jButton1.setText("Изчисти");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        pnlActions.add(jButton1);
 
         btnDelete.setBackground(new java.awt.Color(220, 85, 85));
         btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -437,6 +447,11 @@ public class MainForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtTitleActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        clearFields();
+        lblStatus.setText("Полетата са изчистени.");
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -469,6 +484,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JButton btnRedact;
     private javax.swing.JButton btnSearch;
     private javax.swing.JComboBox<String> cmbFilter;
+    private javax.swing.JButton jButton1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAuthor;
     private javax.swing.JLabel lblFilter;
